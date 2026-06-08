@@ -22,7 +22,8 @@
     "react-native-screens": "~4.4.0",
     "@expo/vector-icons": "^14.0.0",
     "react-native-gesture-handler": "~2.16.0",
-    "expo-splash-screen": "~0.29.0"
+    "expo-splash-screen": "~0.29.0",
+    "react-native-google-mobile-ads": "^15.0.0"
   },
   "devDependencies": {
     "@types/react": "~18.3.0",

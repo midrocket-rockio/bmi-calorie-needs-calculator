@@ -2,7 +2,7 @@
   "expo": {
     "name": "BMI & Calorie Calculator",
     "slug": "bmi-calorie-needs-calculator",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "automatic",
@@ -13,7 +13,10 @@
     "ios": {
       "supportsTablet": true,
       "bundleIdentifier": "com.midrocket.bmi.calorie.needs.calculator",
-      "buildNumber": "1.0.0"
+      "buildNumber": "1.0.1",
+      "infoPlist": {
+        "GADApplicationIdentifier": "ca-app-pub-3940256099942544~1458002516"
+      }
     },
     "android": {
       "adaptiveIcon": {
@@ -21,7 +24,21 @@
       }
     },
     "plugins": [
-      ["expo-font", {"files": ["./assets/fonts/*.ttf"]}]
+      [
+        "expo-font",
+        {
+          "files": [
+            "./assets/fonts/*.ttf"
+          ]
+        }
+      ],
+      [
+        "react-native-google-mobile-ads",
+        {
+          "androidAppId": "ca-app-pub-3940256099942544~3347511713",
+          "iosAppId": "ca-app-pub-3940256099942544~597982959"
+        }
+      ]
     ]
   }
 }
