@@ -4,25 +4,30 @@ import {
   MobileAdMobBanner,
   TestBannerFormats,
 } from 'react-native-google-mobile-ads';
+import { useCalorieStore } from '@/stores/calorieStore';
 
 const BANNER_AD_UNIT_ID =
   Platform.OS === 'android'
     ? 'ca-app-pub-3940256099942544/6300978111'
     : 'ca-app-pub-3940256099942544/2934735716';
 
-export default function AdBanner() {
+export default function AdBanner({ visible = false }: { visible?: boolean }) {
   const [adError, setAdError] = useState<string | null>(null);
+  const adMobEnabled = useCalorieStore(s => s.settings?.adMobEnabled ?? true);
+
+  const shouldShow = visible || adMobEnabled;
 
   useEffect(() => {
+    if (!shouldShow) return;
     const unsubscribe = MobileAdMobBanner.subscribeToBannerEvents((eventName) => {
       if (eventName === 'failedToReceiveAd') {
         setAdError('Failed to load ad');
       }
     });
     return unsubscribe;
-  }, []);
+  }, [shouldShow]);
 
-  if (adError) return null;
+  if (!shouldShow || adError) return null;
 
   return (
     <View style={styles.container}>
